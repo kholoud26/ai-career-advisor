@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تقييمات العملاء - مستشارك المهني</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --bg1: #0f172a;
+        --bg2: #081029;
+        --accent: #8b5cf6;
+        --accent-2: #06b6d4;
+        --glass: rgba(255, 255, 255, 0.06);
+        --glass-2: rgba(255, 255, 255, 0.03);
+        --card: rgba(255, 255, 255, 0.03);
+        --success: #22c55e;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+
+      html,
+      body {
+        height: 100%;
+        background: linear-gradient(180deg, var(--bg1), var(--bg2));
+        color: #e6eef8;
+        scroll-behavior: smooth;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        padding: 20px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        position: sticky;
+        top: 0;
+        background: var(--bg1);
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo-img {
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 20px;
+      }
+
+      .logo-text {
+        font-weight: 700;
+        font-size: 22px;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      nav a {
+        padding: 8px 15px;
+        border-radius: 8px;
+        transition: background 0.3s;
+      }
+
+      nav a:hover,
+      nav a.active {
+        background: rgba(139, 92, 246, 0.1);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+      }
+
+      /* Page Header */
+      .page-header {
+        padding: 100px 0 60px;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.1),
+          rgba(6, 182, 212, 0.1)
+        );
+      }
+
+      .page-header h1 {
+        font-size: 42px;
+        margin-bottom: 15px;
+      }
+
+      .page-header p {
+        font-size: 18px;
+        opacity: 0.8;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      /* Testimonials Section */
+      .testimonials {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .section-title h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        font-size: 18px;
+        opacity: 0.8;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      .testimonial-card {
+        background: var(--card);
+        padding: 30px;
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: transform 0.3s;
+      }
+
+      .testimonial-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .testimonial-text {
+        font-style: italic;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        position: relative;
+        padding: 0 20px;
+      }
+
+      .testimonial-text::before {
+        content: "";
+        font-size: 60px;
+        color: var(--accent);
+        opacity: 0.3;
+        position: absolute;
+        top: -20px;
+        right: 0;
+        line-height: 1;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .author-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: rgba(139, 92, 246, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        flex-shrink: 0;
+      }
+
+      .author-info h4 {
+        margin-bottom: 5px;
+        font-size: 18px;
+      }
+
+      .author-info p {
+        opacity: 0.7;
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+
+      .rating {
+        color: #fbbf24;
+      }
+
+      /* Stats Section */
+      .stats {
+        padding: 80px 0;
+        background: rgba(0, 0, 0, 0.1);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+      }
+
+      .stat-card {
+        text-align: center;
+        padding: 30px;
+      }
+
+      .stat-number {
+        font-size: 48px;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .stat-text {
+        font-size: 18px;
+        opacity: 0.8;
+      }
+
+      /* Video Testimonials */
+      .video-testimonials {
+        padding: 80px 0;
+      }
+
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      .video-card {
+        background: var(--card);
+        border-radius: 15px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .video-placeholder {
+        height: 200px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .video-placeholder i {
+        font-size: 60px;
+        color: white;
+        opacity: 0.8;
+      }
+
+      .play-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .play-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+
+      .video-content {
+        padding: 20px;
+      }
+
+      .video-content h3 {
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      .video-author {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .video-author img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(139, 92, 246, 0.2);
+      }
+
+      .video-author span {
+        font-weight: 600;
+      }
+
+      /* Success Stories */
+      .success-stories {
+        padding: 80px 0;
+        background: rgba(0, 0, 0, 0.1);
+      }
+
+      .stories-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .story-card {
+        background: var(--card);
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .story-card:last-child {
+        margin-bottom: 0;
+      }
+
+      .story-header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .story-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: rgba(139, 92, 246, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        flex-shrink: 0;
+      }
+
+      .story-info h3 {
+        margin-bottom: 5px;
+        font-size: 20px;
+      }
+
+      .story-info p {
+        opacity: 0.7;
+        margin-bottom: 5px;
+      }
+
+      .story-timeline {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px 0;
+      }
+
+      .timeline-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .timeline-item:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .timeline-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(139, 92, 246, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .timeline-content h4 {
+        margin-bottom: 5px;
+        font-size: 16px;
+      }
+
+      .timeline-content p {
+        opacity: 0.8;
+        font-size: 14px;
+      }
+
+      /* CTA Section */
+      .cta {
+        padding: 80px 0;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.1),
+          rgba(6, 182, 212, 0.1)
+        );
+      }
+
+      .cta h2 {
+        font-size: 36px;
+        margin-bottom: 20px;
+      }
+
+      .cta p {
+        font-size: 18px;
+        opacity: 0.8;
+        max-width: 700px;
+        margin: 0 auto 30px;
+        line-height: 1.6;
+      }
+
+      .btn {
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        font-size: 16px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, var(--accent), #7c3aed);
+        color: white;
+        box-shadow: 0 6px 18px rgba(124, 58, 237, 0.18);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(124, 58, 237, 0.25);
+      }
+
+      /* Footer */
+      footer {
+        padding: 50px 0 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        background: var(--bg2);
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 20px;
+        font-size: 18px;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .footer-links a {
+        opacity: 0.7;
+        transition: opacity 0.3s;
+      }
+
+      .footer-links a:hover {
+        opacity: 1;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s;
+      }
+
+      .social-link:hover {
+        background: rgba(139, 92, 246, 0.2);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        opacity: 0.7;
+        font-size: 14px;
+      }
+
+      /* Chat Widget */
+      .chat-widget {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 1000;
+      }
+
+      .chat-toggle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border: none;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s;
+      }
+
+      .chat-toggle:hover {
+        transform: scale(1.1);
+      }
+
+      .chat-container {
+        position: absolute;
+        bottom: 70px;
+        left: 0;
+        width: 350px;
+        background: var(--bg1);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .chat-header {
+        padding: 15px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .chat-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+      }
+
+      .chat-title {
+        font-weight: 600;
+      }
+
+      .chat-status {
+        font-size: 12px;
+        opacity: 0.8;
+      }
+
+      .chat-messages {
+        padding: 15px;
+        height: 300px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .message {
+        padding: 10px 15px;
+        border-radius: 15px;
+        max-width: 80%;
+        line-height: 1.4;
+        word-wrap: break-word;
+      }
+
+      .message-bot {
+        background: rgba(255, 255, 255, 0.05);
+        align-self: flex-start;
+        border-bottom-right-radius: 5px;
+      }
+
+      .message-user {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        align-self: flex-end;
+        border-bottom-left-radius: 5px;
+      }
+
+      .chat-input {
+        padding: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        gap: 10px;
+      }
+
+      .chat-input input {
+        flex: 1;
+        padding: 10px 15px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        font-size: 14px;
+      }
+
+      .chat-input input:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+
+      .chat-send {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border: none;
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 1024px) {
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .video-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-content {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .page-header {
+          padding: 80px 0 40px;
+        }
+
+        .page-header h1 {
+          font-size: 32px;
+        }
+
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .story-header {
+          flex-direction: column;
+          text-align: center;
+          gap: 15px;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        nav ul {
+          display: none;
+          position: absolute;
+          top: 100%;
+          right: 0;
+          background: var(--bg1);
+          width: 100%;
+          flex-direction: column;
+          padding: 20px;
+          border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav ul.show {
+          display: flex;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .chat-container {
+          width: 300px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .page-header h1 {
+          font-size: 28px;
+        }
+
+        .section-title h2 {
+          font-size: 28px;
+        }
+
+        .chat-container {
+          width: 280px;
+          left: -130px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <div class="logo-img">AI</div>
+            <div class="logo-text">AI Career Advisor</div>
+          </div>
+
+          <nav>
+            <ul id="nav-menu">
+              <li><a href="index.html">الرئيسية</a></li>
+              <li><a href="features.html">المميزات</a></li>
+              <li><a href="how-it-works.html">كيف يعمل</a></li>
+              <li><a href="pricing.html">الأسعار</a></li>
+              <li><a href="testimonials.html" class="active">التقييمات</a></li>
+              <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+              <i class="fas fa-bars"></i>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>تقييمات عملائنا</h1>
+        <p>
+          اكتشف قصص النجاح الحقيقية من مستخدمي منصتنا الذين وجدوا مسارهم المهني
+          المثالي
+        </p>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-title">
+          <h2>ماذا يقول عملاؤنا؟</h2>
+          <p>
+            انضم إلى آلاف المحترفين الذين غيروا مسارهم المهني بمساعدة مستشار
+            الذكاء الاصطناعي
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "بفضل مستشار الذكاء الاصطناعي، تمكنت من تحديد مساري المهني بوضوح
+              والحصول على وظيفة أحلامي في أقل من 6 أشهر. الخطة كانت واقعية
+              وقابلة للتنفيذ."
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="author-info">
+                <h4>أحمد محمد</h4>
+                <p>مطور برمجيات في شركة تكنولوجيا</p>
+                <div class="rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "كنت ضائعًا بين العديد من المسارات المهنية، ولكن المستشار ساعدني
+              في التركيز على المهارات المناسبة لسوق العمل. التحليل كان دقيقًا
+              والنتائج مذهلة."
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="author-info">
+                <h4>سارة عبدالله</h4>
+                <p>محللة بيانات في مؤسسة مالية</p>
+                <div class="rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "المستشار ساعدني في الانتقال من مجال التسويق التقليدي إلى التسويق
+              الرقمي. الخطة كانت مفصلة وشملت جميع المهارات المطلوبة في السوق
+              الحالي."
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="author-info">
+                <h4>محمد علي</h4>
+                <p>أخصائي تسويق رقمي</p>
+                <div class="rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "بعد التخرج، لم أكن أعرف من أين أبدأ. المستشار وجهني نحو المسار
+              الصحيح وقدم لي خطة تعلم مكثفة. الآن أعمل في شركة عالمية بشروط
+              رائعة."
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="author-info">
+                <h4>فاطمة أحمد</h4>
+                <p>مصممة واجهات مستخدم</p>
+                <div class="rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="success-count">0</div>
+            <div class="stat-text">قصة نجاح</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number" id="satisfaction-rate">0%</div>
+            <div class="stat-text">رضا العملاء</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number" id="career-change">0</div>
+            <div class="stat-text">تغيير مسار مهني</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number" id="job-offers">0</div>
+            <div class="stat-text">عرض عمل</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Testimonials -->
+    <section class="video-testimonials">
+      <div class="container">
+        <div class="section-title">
+          <h2>تقييمات فيديو</h2>
+          <p>استمع إلى تجارب عملائنا مباشرة من خلال مقاطع الفيديو</p>
+        </div>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-placeholder">
+              <div class="play-btn">
+                <i class="fas fa-play" id="play1"></i>
+              </div>
+            </div>
+            <div class="video-content">
+              <h3> رحلة الانتقال إلى عالم التقنيه </h3>
+              <p>
+            قصة حقيقية عن شخص قدر يدخل مجال التكنولوجيا بخطوات عملية بسيطة
+                وحقق نقلة كبيرة في حياته المهني
+              </p>
+              <div class="video-author">
+                <i class="fas fa-user"></i>
+                <span>طالب تقنية </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-placeholder">
+              <div class="play-btn">
+                <i class="fas fa-play" id="play2"></i>
+              </div>
+            </div>
+            <div class="video-content">
+              <h3>من مجال مختلف إلى Full Stack Developer</h3>
+              <p>
+            شوف تجربة طالب قدر يتحول من مجال غير تقني إلى مطور Full Stack
+                وازاي واجه التحديات وحقق حلمه في البرمجة
+              </p>
+              <div class="video-author">
+                <i class="fas fa-user"></i>
+                <span>جوليانا</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="success-stories">
+      <div class="container">
+        <div class="section-title">
+          <h2>قصص نجاح مفصلة</h2>
+          <p>تعرف على الرحلة الكاملة لبعض عملائنا من البداية إلى النجاح</p>
+        </div>
+
+        <div class="stories-container">
+          <div class="story-card">
+            <div class="story-header">
+              <div class="story-avatar">
+                <i class="fas fa-user-tie"></i>
+              </div>
+              <div class="story-info">
+                <h3>ياسر الكمال</h3>
+                <p>من محاسب إلى محلل بيانات</p>
+                <div class="rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+
+            <p>
+              "كنت أعمل كمحاسب لمدة 5 سنوات، لكني شعرت أن المجال لم يعد يناسب
+              طموحاتي. مستشار الذكاء الاصطناعي ساعدني في اكتشاف شغفي بتحليل
+              البيانات ووضع لي خطة انتقال مفصلة."
+            </p>
+
+            <div class="story-timeline">
+              <div class="timeline-item">
+                <div class="timeline-icon">
+                  <i class="fas fa-search"></i>
+                </div>
+                <div class="timeline-content">
+                  <h4>التقييم الأولي</h4>
+                  <p>اكتشف المستشار ميولي towards البيانات والتحليل</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-icon">
+                  <i class="fas fa-road"></i>
+                </div>
+                <div class="timeline-content">
+                  <h4>خريطة الطريق</h4>
+                  <p>وضع خطة تعلم Python، SQL، وتحليل البيانات</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-icon">
+                  <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="timeline-content">
+                  <h4>النتيجة</h4>
+                  <p>حصلت على وظيفة محلل بيانات براتب أعلى 40%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-card">
+            <div class="story-header">
+              <div class="story-avatar">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <div class="story-info">
+                <h3>نورا حسن</h3>
+                <p>من حديثة التخرج إلى مصممة UX/UX</p>
+                <div class="rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+
+            <p>
+              "بعد التخرج، كنت أعاني من找到 وظيفة في مجال تخصصي. المستشار ساعدني
+              في اكتشاف مجال التصميم ووضع لي خطة تعلم عملية مع مشاريع حقيقية
+              ساعدتني في بناء portfolio قوي."
+            </p>
+
+            <div class="story-timeline">
+              <div class="timeline-item">
+                <div class="timeline-icon">
+                  <i class="fas fa-palette"></i>
+                </div>
+                <div class="timeline-content">
+                  <h4>اكتشاف الميول</h4>
+                  <p>حدد المستشار شغفي بالتصميم والإبداع</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-icon">
+                  <i class="fas fa-tasks"></i>
+                </div>
+                <div class="timeline-content">
+                  <h4>بناء المهارات</h4>
+                  <p>تعلمت Figma، Adobe XD، ومبادئ تجربة المستخدم</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-icon">
+                  <i class="fas fa-trophy"></i>
+                </div>
+                <div class="timeline-content">
+                  <h4>النتيجة</h4>
+                  <p>حصلت على 3 عروض عمل في خلال شهرين</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+      <div class="container">
+        <h2>جاهز لبدء قصة نجاحك؟</h2>
+        <p>
+          انضم إلى آلاف المحترفين الذين وجدوا مسارهم المهني المثالي مع مستشار
+          الذكاء الاصطناعي
+        </p>
+        <button class="btn btn-primary" id="cta-btn">ابدأ رحلتك الآن</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>AI Career Advisor</h3>
+            <p>
+              منصة ذكية تساعدك على اكتشاف مسارك المهني المثالي باستخدام تقنيات
+              الذكاء الاصطناعي المتقدمة.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h3>روابط سريعة</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">الرئيسية</a></li>
+              <li><a href="features.html">المميزات</a></li>
+              <li><a href="how-it-works.html">كيف يعمل</a></li>
+              <li><a href="pricing.html">الأسعار</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>الموارد</h3>
+            <ul class="footer-links">
+              <li><a href="#">المدونة</a></li>
+              <li><a href="#">الأسئلة الشائعة</a></li>
+              <li><a href="#">الدعم الفني</a></li>
+              <li><a href="#">شروط الخدمة</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>اتصل بنا</h3>
+            <ul class="footer-links">
+              <li><i class="fas fa-envelope"></i> info@aicareer.com</li>
+              <li><i class="fas fa-phone"></i> +20 123 456 7890</li>
+              <li><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>© 2023 AI Career Advisor. جميع الحقوق محفوظة.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+      <button class="chat-toggle" id="chat-toggle">
+        <i class="fas fa-comment"></i>
+      </button>
+
+      <div class="chat-container" id="chat-container">
+        <div class="chat-header">
+          <div class="chat-avatar">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div>
+            <div class="chat-title">مستشارك المهني</div>
+            <div class="chat-status">متصل الآن</div>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="message message-bot">
+            مرحبًا! أنا مستشارك المهني بالذكاء الاصطناعي. كيف يمكنني مساعدتك في
+            تحديد مسارك المهني؟
+          </div>
+        </div>
+
+        <div class="chat-input">
+          <input type="text" id="chat-input" placeholder="اكتب رسالتك هنا..." />
+          <button class="chat-send" id="chat-send">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const navMenu = document.getElementById("nav-menu");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navMenu.classList.toggle("show");
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll("nav a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("show");
+        });
+      });
+
+      // Chat Widget Toggle
+      const chatToggle = document.getElementById("chat-toggle");
+      const chatContainer = document.getElementById("chat-container");
+
+      chatToggle.addEventListener("click", () => {
+        const isVisible = chatContainer.style.display === "flex";
+        chatContainer.style.display = isVisible ? "none" : "flex";
+      });
+
+      // Close chat when clicking outside
+      document.addEventListener("click", (e) => {
+        if (!chatContainer.contains(e.target) && e.target !== chatToggle) {
+          chatContainer.style.display = "none";
+        }
+      });
+
+      // Animated Stats Counter
+      function animateValue(id, start, end, duration) {
+        const obj = document.getElementById(id);
+        let startTimestamp = null;
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+          const value = Math.floor(progress * (end - start) + start);
+          obj.innerHTML = value.toLocaleString();
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          }
+        };
+        window.requestAnimationFrame(step);
+      }
+
+      // Start animations when page loads
+      window.addEventListener("load", () => {
+        animateValue("success-count", 0, 1250, 2000);
+        animateValue("career-change", 0, 890, 2500);
+        animateValue("job-offers", 0, 2100, 3000);
+
+        // Animate percentage
+        const satisfactionRate = document.getElementById("satisfaction-rate");
+        let current = 0;
+        const target = 96;
+        const interval = setInterval(() => {
+          current++;
+          satisfactionRate.textContent = current + "%";
+          if (current >= target) clearInterval(interval);
+        }, 30);
+      });
+
+      // Button click handlers
+      document.getElementById("cta-btn").addEventListener("click", () => {
+        chatContainer.style.display = "flex";
+      });
+
+      // Video play buttons
+      document.getElementById("play1").addEventListener("click", function () {
+        window.open(
+          "https://youtu.be/t2htn7H-428?si=Lq6yYARAtubij-25",
+          "_blank"
+        );
+      });
+
+      document.getElementById("play2").addEventListener("click", function () {
+        window.open(
+          "https://youtu.be/t_USNGEKfHc?si=VDDd6oBNIJdXDxA2",
+          "_blank"
+        );
+      });
+
+      // Simple Chat Functionality
+      const chatSend = document.getElementById("chat-send");
+      const chatInput = document.getElementById("chat-input");
+      const chatMessages = document.getElementById("chat-messages");
+
+      function addMessage(text, isUser = false) {
+        const messageDiv = document.createElement("div");
+        messageDiv.className = `message ${
+          isUser ? "message-user" : "message-bot"
+        }`;
+        messageDiv.textContent = text;
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function getBotResponse(userMessage) {
+        const lowerMessage = userMessage.toLowerCase();
+
+        if (
+          lowerMessage.includes("مرحبا") ||
+          lowerMessage.includes("اهلا") ||
+          lowerMessage.includes("السلام")
+        ) {
+          return "مرحبًا بك! أنا مستشارك المهني. هل يمكنك إخباري عن خلفيتك التعليمية أو المهنية؟";
+        }
+
+        if (
+          lowerMessage.includes("تقييم") ||
+          lowerMessage.includes("رأي") ||
+          lowerMessage.includes("تجارب")
+        ) {
+          return "لدينا آلاف التقييمات الإيجابية من عملائنا! 96% من المستخدمين راضون عن الخدمة. هل تريد معرفة المزيد عن تجارب محددة؟";
+        }
+
+        if (
+          lowerMessage.includes("نجاح") ||
+          lowerMessage.includes("قصة") ||
+          lowerMessage.includes("success")
+        ) {
+          return "لدينا العديد من قصص النجاح! ياسر انتقل من محاسب إلى محلل بيانات، ونورا أصبحت مصممة UX رائعة. أي مجال يهمك؟";
+        }
+
+        if (
+          lowerMessage.includes("مسار") ||
+          lowerMessage.includes("مهنة") ||
+          lowerMessage.includes("وظيفة")
+        ) {
+          return "أحتاج إلى معرفة المزيد عن اهتماماتك وخبراتك. ما هو المجال الذي تهتم به؟ (مثل: البرمجة، التسويق، التصميم، إلخ)";
+        }
+
+        if (lowerMessage.includes("مهارات") || lowerMessage.includes("تعلم")) {
+          return "يمكنني مساعدتك في تحديد المهارات المطلوبة لمسارك المهني. ما هو المستوى الحالي لخبرتك؟ (مبتدئ، متوسط، متقدم)";
+        }
+
+        if (lowerMessage.includes("شكر") || lowerMessage.includes("متشكر")) {
+          return "العفو! أنا هنا لمساعدتك دائمًا. هل لديك أي استفسارات أخرى عن تجارب المستخدمين؟";
+        }
+
+        return "شكرًا لمشاركة هذه المعلومات! يمكنني مساعدتك في وضع خطة تطوير مهنية مخصصة مثل عملائنا الناجحين. هل تريد أن نبدأ بتحليل مهاراتك الحالية؟";
+      }
+
+      chatSend.addEventListener("click", () => {
+        sendMessage();
+      });
+
+      chatInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          sendMessage();
+        }
+      });
+
+      function sendMessage() {
+        const message = chatInput.value.trim();
+        if (message) {
+          addMessage(message, true);
+          chatInput.value = "";
+
+          setTimeout(() => {
+            const botResponse = getBotResponse(message);
+            addMessage(botResponse, false);
+          }, 1000);
+        }
+      }
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

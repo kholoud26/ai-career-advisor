@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كيفية العمل - مستشارك المهني</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg1: #0f172a;
+            --bg2: #081029;
+            --accent: #8b5cf6;
+            --accent-2: #06b6d4;
+            --glass: rgba(255,255,255,0.06);
+            --glass-2: rgba(255,255,255,0.03);
+            --card: rgba(255,255,255,0.03);
+            --success: #22c55e;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+        
+        html, body {
+            height: 100%;
+            background: linear-gradient(180deg, var(--bg1), var(--bg2));
+            color: #e6eef8;
+            scroll-behavior: smooth;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: sticky;
+            top: 0;
+            background: var(--bg1);
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+        }
+        
+        .logo-text {
+            font-weight: 700;
+            font-size: 22px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(139,92,246,0.1);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(6,182,212,0.1));
+        }
+        
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            font-size: 18px;
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Main Steps Section */
+        .main-steps {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 18px;
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 50px;
+        }
+        
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            font-weight: 700;
+        }
+        
+        .step h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .step p {
+            opacity: 0.8;
+            line-height: 1.6;
+            max-width: 250px;
+            margin: 0 auto;
+        }
+        
+        /* Detailed Process Section */
+        .detailed-process {
+            padding: 80px 0;
+            background: rgba(0,0,0,0.1);
+        }
+        
+        .process-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .process-step {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .process-step:last-child {
+            margin-bottom: 0;
+        }
+        
+        .process-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .process-step:nth-child(even) .process-content {
+            text-align: left;
+        }
+        
+        .process-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            margin: 0 20px;
+            z-index: 2;
+        }
+        
+        .process-content {
+            flex: 1;
+            background: var(--card);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .process-content h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .process-content p {
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .process-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .process-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .process-list i {
+            color: var(--success);
+        }
+        
+        /* Demo Section */
+        .demo {
+            padding: 80px 0;
+        }
+        
+        .demo-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .demo-content h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .demo-content p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .demo-features {
+            list-style: none;
+            margin: 25px 0;
+        }
+        
+        .demo-features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .demo-features i {
+            color: var(--success);
+        }
+        
+        .demo-visual {
+            text-align: center;
+        }
+        
+        .demo-visual img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        /* FAQ Section */
+        .faq {
+            padding: 80px 0;
+            background: rgba(0,0,0,0.1);
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: var(--card);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+        
+        .faq-answer p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(6,182,212,0.1));
+        }
+        
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 18px;
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent), #7c3aed);
+            color: white;
+            box-shadow: 0 6px 18px rgba(124,58,237,0.18);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124,58,237,0.25);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 50px 0 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: var(--bg2);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a {
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .social-link:hover {
+            background: rgba(139,92,246,0.2);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            opacity: 0.7;
+            font-size: 14px;
+        }
+        
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .chat-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-container {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            width: 350px;
+            background: var(--bg1);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .chat-header {
+            padding: 15px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .chat-title {
+            font-weight: 600;
+        }
+        
+        .chat-status {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .chat-messages {
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .message {
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+        
+        .message-bot {
+            background: rgba(255,255,255,0.05);
+            align-self: flex-start;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message-user {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            align-self: flex-end;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chat-input {
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: 14px;
+        }
+        
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .chat-send {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .demo-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 80px 0 40px;
+            }
+            
+            .page-header h1 {
+                font-size: 32px;
+            }
+            
+            .steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .steps::before {
+                display: none;
+            }
+            
+            .process-step, .process-step:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .process-step:nth-child(even) .process-content {
+                text-align: center;
+            }
+            
+            .process-icon {
+                margin: 0 auto 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background: var(--bg1);
+                width: 100%;
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid rgba(255,255,255,0.05);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .chat-container {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 28px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .chat-container {
+                width: 280px;
+                left: -130px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-img">AI</div>
+                    <div class="logo-text">AI Career Advisor</div>
+                </div>
+                
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="features.html">المميزات</a></li>
+                        <li><a href="how-it-works.html" class="active">كيف يعمل</a></li>
+                        <li><a href="pricing.html">الأسعار</a></li>
+                        <li><a href="testimonials.html">التقييمات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                    <button class="mobile-menu-btn" id="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>كيف يعمل مستشارك المهني</h1>
+            <p>اكتشف العملية البسيطة والفعالة التي تحول مسارك المهني في ثلاث خطوات فقط</p>
+        </div>
+    </section>
+
+    <!-- Main Steps Section -->
+    <section class="main-steps">
+        <div class="container">
+            <div class="section-title">
+                <h2>ثلاث خطوات بسيطة لمسار مهني أفضل</h2>
+                <p>عملية مباشرة ومصممة خصيصًا لتحقيق أقصى استفادة من وقتك وجهدك</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>ابدأ المحادثة</h3>
+                    <p>قم بفتح الدردشة مع مستشار الذكاء الاصطناعي وأخبرنا عن خلفيتك وأهدافك</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>احصل على التحليل</h3>
+                    <p>سيقوم المستشار بتحليل مهاراتك وتحديد الفجوات واقتراح مسار التعلم المناسب</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>اتبع الخطة</h3>
+                    <p>احصل على خطة مفصلة قابلة للتنفيذ مع مواعيد وجدول زمني واضح</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Process Section -->
+    <section class="detailed-process">
+        <div class="container">
+            <div class="section-title">
+                <h2>العملية التفصيلية</h2>
+                <p>تعمق في فهم كل مرحلة من مراحل رحلتك مع مستشارك المهني</p>
+            </div>
+            
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="process-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="process-content">
+                        <h3>التقييم الأولي</h3>
+                        <p>نبدأ بتقييم شامل لخلفيتك الحالية، مهاراتك، اهتماماتك، وأهدافك المهنية.</p>
+                        <ul class="process-list">
+                            <li><i class="fas fa-check"></i> تحليل المهارات الحالية</li>
+                            <li><i class="fas fa-check"></i> تحديد نقاط القوة والضعف</li>
+                            <li><i class="fas fa-check"></i> فهم التطلعات المهنية</li>
+                            <li><i class="fas fa-check"></i> تقييم الخبرات السابقة</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="process-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="process-content">
+                        <h3>تحليل السوق</h3>
+                        <p>نقوم بتحليل سوق العمل الحالي والمستقبلي لتحديد أفضل الفرص المناسبة لك.</p>
+                        <ul class="process-list">
+                            <li><i class="fas fa-check"></i> دراسة اتجاهات الصناعة</li>
+                            <li><i class="fas fa-check"></i> تحليل الطلب على المهارات</li>
+                            <li><i class="fas fa-check"></i> تحديد الرواتب المتوقعة</li>
+                            <li><i class="fas fa-check"></i> تحليل المنافسة</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="process-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <div class="process-content">
+                        <h3>بناء خطة التطوير</h3>
+                        <p>نصمم خطة تطوير شخصية تشمل جميع الجوانب اللازمة لتحقيق أهدافك.</p>
+                        <ul class="process-list">
+                            <li><i class="fas fa-check"></i> تحديد المهارات المطلوبة</li>
+                            <li><i class="fas fa-check"></i> وضع جدول زمني واقعي</li>
+                            <li><i class="fas fa-check"></i> اختيار مصادر التعلم المناسبة</li>
+                            <li><i class="fas fa-check"></i> تحديد معايير النجاح</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="process-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="process-content">
+                        <h3>التنفيذ والمتابعة</h3>
+                        <p>نرافقك خلال رحلة التنفيذ ونقوم بتعديل الخطة حسب تقدمك واحتياجاتك.</p>
+                        <ul class="process-list">
+                            <li><i class="fas fa-check"></i> متابعة التقدم بانتظام</li>
+                            <li><i class="fas fa-check"></i> تقديم الدعم المستمر</li>
+                            <li><i class="fas fa-check"></i> تعديل الخطة عند الحاجة</li>
+                            <li><i class="fas fa-check"></i> تقييم النتائج</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo">
+        <div class="container">
+            <div class="demo-container">
+                <div class="demo-content">
+                    <h3>تجربة حية مع المستشار</h3>
+                    <p>تفاعل مع مستشارنا الذكي لاكتشاف كيف يمكنه مساعدتك في تحديد مسارك المهني. المحادثة بسيطة وطبيعية، تشبه التحدث مع خبير مهني حقيقي.</p>
+                    
+                    <ul class="demo-features">
+                        <li><i class="fas fa-check"></i> محادثة تفاعلية باللغة العربية</li>
+                        <li><i class="fas fa-check"></i> أسئلة مخصصة حسب خلفيتك</li>
+                        <li><i class="fas fa-check"></i> تحليل فوري للمهارات</li>
+                        <li><i class="fas fa-check"></i> توصيات مبنية على بيانات حقيقية</li>
+                        <li><i class="fas fa-check"></i> خطة قابلة للتنفيذ فورًا</li>
+                    </ul>
+                    
+                    <button class="btn btn-primary" id="try-demo-btn">جرب المستشار الآن</button>
+                </div>
+                
+                <div class="demo-visual">
+                    <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="تجربة المستشار">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>الأسئلة الشائعة</h2>
+                <p>إجابات على أكثر الأسئلة شيوعًا حول كيفية عمل المنصة</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>كم من الوقت تستغرق العملية من البداية إلى النهاية؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>تستغرق الجلسة الأولى مع المستشار حوالي 15-20 دقيقة للحصول على تحليل أولي. الخطة الكاملة تتطور على مدار عدة أيام مع تفاعلك المستمر مع المنصة.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>هل أحتاج إلى خلفية تقنية لاستخدام المنصة؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>لا، المنصة مصممة لتكون سهلة الاستخدام للجميع. المحادثة مع المستشار باللغة العربية وتتم بطريقة طبيعية وسهلة الفهم، بغض النظر عن خلفيتك التقنية.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>كيف يتم تحديث الخطة مع تقدمي؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>يتتبع المستشار تقدمك باستمرار ويقوم بتحديث الخطة تلقائيًا بناءً على أدائك وسرعة تقدمك. يمكنك أيضًا طلب تحديثات يدوية في أي وقت.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>هل يمكنني استخدام المنصة على الهاتف المحمول؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، المنصة متوافقة تمامًا مع جميع الأجهزة بما في ذلك الهواتف الذكية والأجهزة اللوحية. يمكنك التفاعل مع المستشار في أي وقت ومن أي مكان.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>ما مدى دقة التوصيات التي يقدمها المستشار؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>يستند المستشار إلى تحليل آلاف نقاط البيانات من سوق العمل وخبرات المستخدمين السابقين. الدقة تتجاوز 95% بناءً على تقييمات عملائنا السابقين.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>جاهز لبدء رحلتك المهنية؟</h2>
+            <p>انضم إلى آلاف المحترفين الذين وجدوا مسارهم المهني المثالي مع مستشار الذكاء الاصطناعي</p>
+            <button class="btn btn-primary" id="cta-btn">ابدأ مجانًا الآن</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AI Career Advisor</h3>
+                    <p>منصة ذكية تساعدك على اكتشاف مسارك المهني المثالي باستخدام تقنيات الذكاء الاصطناعي المتقدمة.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="features.html">المميزات</a></li>
+                        <li><a href="how-it-works.html">كيف يعمل</a></li>
+                        <li><a href="pricing.html">الأسعار</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>الموارد</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">الدعم الفني</a></li>
+                        <li><a href="#">شروط الخدمة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@aicareer.com</li>
+                        <li><i class="fas fa-phone"></i> +20 123 456 7890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 AI Career Advisor. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button class="chat-toggle" id="chat-toggle">
+            <i class="fas fa-comment"></i>
+        </button>
+        
+        <div class="chat-container" id="chat-container">
+            <div class="chat-header">
+                <div class="chat-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <div class="chat-title">مستشارك المهني</div>
+                    <div class="chat-status">متصل الآن</div>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="message message-bot">
+                    مرحبًا! أنا مستشارك المهني بالذكاء الاصطناعي. كيف يمكنني مساعدتك في تحديد مسارك المهني؟
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <input type="text" id="chat-input" placeholder="اكتب رسالتك هنا...">
+                <button class="chat-send" id="chat-send">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+            });
+        });
+        
+        // Chat Widget Toggle
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatContainer = document.getElementById('chat-container');
+        
+        chatToggle.addEventListener('click', () => {
+            const isVisible = chatContainer.style.display === 'flex';
+            chatContainer.style.display = isVisible ? 'none' : 'flex';
+        });
+        
+        // Close chat when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!chatContainer.contains(e.target) && e.target !== chatToggle) {
+                chatContainer.style.display = 'none';
+            }
+        });
+        
+        // Button click handlers
+        document.getElementById('cta-btn').addEventListener('click', () => {
+            chatContainer.style.display = 'flex';
+        });
+        
+        document.getElementById('try-demo-btn').addEventListener('click', () => {
+            chatContainer.style.display = 'flex';
+        });
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Simple Chat Functionality
+        const chatSend = document.getElementById('chat-send');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+        
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'message-user' : 'message-bot'}`;
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function getBotResponse(userMessage) {
+            const lowerMessage = userMessage.toLowerCase();
+            
+            if (lowerMessage.includes('مرحبا') || lowerMessage.includes('اهلا') || lowerMessage.includes('السلام')) {
+                return 'مرحبًا بك! أنا مستشارك المهني. هل يمكنك إخباري عن خلفيتك التعليمية أو المهنية؟';
+            }
+            
+            if (lowerMessage.includes('عمل') || lowerMessage.includes('يعمل') || lowerMessage.includes('how it works')) {
+                return 'أعمل من خلال ثلاث خطوات بسيطة: 1) التقييم الأولي 2) تحليل السوق 3) بناء خطة التطوير. هل تريد أن أشرح أي من هذه الخطوات بتفصيل أكثر؟';
+            }
+            
+            if (lowerMessage.includes('خطوات') || lowerMessage.includes('مراحل') || lowerMessage.includes('steps')) {
+                return 'الخطوات هي: 1) ابدأ المحادثة 2) احصل على التحليل 3) اتبع الخطة. أي من هذه الخطوات تريد معرفة المزيد عنها؟';
+            }
+            
+            if (lowerMessage.includes('مسار') || lowerMessage.includes('مهنة') || lowerMessage.includes('وظيفة')) {
+                return 'أحتاج إلى معرفة المزيد عن اهتماماتك وخبراتك. ما هو المجال الذي تهتم به؟ (مثل: البرمجة، التسويق، التصميم، إلخ)';
+            }
+            
+            if (lowerMessage.includes('مهارات') || lowerMessage.includes('تعلم')) {
+                return 'يمكنني مساعدتك في تحديد المهارات المطلوبة لمسارك المهني. ما هو المستوى الحالي لخبرتك؟ (مبتدئ، متوسط، متقدم)';
+            }
+            
+            if (lowerMessage.includes('شكر') || lowerMessage.includes('متشكر')) {
+                return 'العفو! أنا هنا لمساعدتك دائمًا. هل لديك أي استفسارات أخرى عن كيفية العمل؟';
+            }
+            
+            return 'شكرًا لمشاركة هذه المعلومات! يمكنني مساعدتك في وضع خطة تطوير مهنية مخصصة. هل تريد أن نبدأ بتحليل مهاراتك الحالية؟';
+        }
+        
+        chatSend.addEventListener('click', () => {
+            sendMessage();
+        });
+        
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                addMessage(message, true);
+                chatInput.value = '';
+                
+                setTimeout(() => {
+                    const botResponse = getBotResponse(message);
+                    addMessage(botResponse, false);
+                }, 1000);
+            }
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
